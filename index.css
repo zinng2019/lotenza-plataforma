@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap');
+
+:root {
+  --primary: #59dda9;
+  --background: #11131c;
+  --surface-container: #1d1f29;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --header-bg: #0c0e17;
+  --sidebar-bg: #0c0e17;
+  --text-primary: #e1e1ef;
+  --text-muted: #bccac0;
+  --border-color: rgba(255,255,255,0.05);
+}
+
+html[data-theme="light"] {
+  --primary: #0ea572;
+  --background: #f0f4f8;
+  --surface-container: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --header-bg: #ffffff;
+  --sidebar-bg: #f8fafc;
+  --text-primary: #1a202c;
+  --text-muted: #4a5568;
+  --border-color: rgba(0,0,0,0.08);
+}
+
+html[data-theme="light"] body {
+  background-color: #f0f4f8;
+  color: #1a202c;
+}
+
+html[data-theme="light"] main {
+  background-color: var(--background) !important;
+}
+
+html[data-theme="light"] .glass-card {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+html[data-theme="light"] .scrim-bottom {
+  background: linear-gradient(to top, rgba(240,244,248,0.95) 0%, rgba(240,244,248,0) 100%);
+}
+
+/* ── Light theme text overrides ─────────────────────────────────────────── */
+
+/* 1. Hardcoded dark-text Tailwind colors → legible on light bg */
+html[data-theme="light"] .text-white          { color: #1e293b !important; }
+html[data-theme="light"] .text-white\/70      { color: rgba(30, 41, 59, 0.85) !important; }
+html[data-theme="light"] .text-white\/60      { color: rgba(30, 41, 59, 0.75) !important; }
+html[data-theme="light"] .text-white\/55      { color: rgba(30, 41, 59, 0.7) !important; }
+html[data-theme="light"] .text-white\/50      { color: rgba(30, 41, 59, 0.65) !important; }
+html[data-theme="light"] .text-white\/40      { color: rgba(30, 41, 59, 0.55) !important; }
+html[data-theme="light"] .text-white\/35      { color: rgba(30, 41, 59, 0.5) !important; }
+html[data-theme="light"] .text-white\/30      { color: rgba(30, 41, 59, 0.45) !important; }
+html[data-theme="light"] .text-\[\#e1e1ef\]   { color: #1e293b !important; }
+html[data-theme="light"] .text-\[\#bccac0\]   { color: #64748b !important; }
+html[data-theme="light"] .text-slate-400      { color: #374151 !important; }
+html[data-theme="light"] .text-slate-300      { color: #1f2937 !important; }
+html[data-theme="light"] .text-slate-200      { color: #111827 !important; }
+html[data-theme="light"] .placeholder-\[\#bccac0\]::placeholder { color: #94a3b8 !important; }
+
+/* 2. Restore white text inside explicitly dark surface cards */
+/* .dark-surface = inline-style dark containers that can't be caught by bg-slate selectors */
+html[data-theme="light"] .dark-surface,
+html[data-theme="light"] .dark-surface * { color: inherit; }
+html[data-theme="light"] .dark-surface .text-white     { color: #ffffff !important; }
+html[data-theme="light"] .dark-surface .text-white\/70 { color: rgba(255,255,255,0.7) !important; }
+html[data-theme="light"] .dark-surface .text-white\/60 { color: rgba(255,255,255,0.6) !important; }
+html[data-theme="light"] .dark-surface .text-white\/55 { color: rgba(255,255,255,0.55) !important; }
+html[data-theme="light"] .dark-surface .text-white\/50 { color: rgba(255,255,255,0.5) !important; }
+html[data-theme="light"] .dark-surface .text-white\/40 { color: rgba(255,255,255,0.4) !important; }
+html[data-theme="light"] .dark-surface .text-white\/35 { color: rgba(255,255,255,0.35) !important; }
+html[data-theme="light"] .dark-surface .text-white\/30 { color: rgba(255,255,255,0.3) !important; }
+html[data-theme="light"] .dark-surface .text-slate-400 { color: #94a3b8 !important; }
+html[data-theme="light"] .dark-surface .text-slate-300 { color: #cbd5e1 !important; }
+html[data-theme="light"] .dark-surface .text-slate-200 { color: #e2e8f0 !important; }
+html[data-theme="light"] .dark-surface .text-slate-500 { color: #64748b !important; }
+html[data-theme="light"] .dark-surface .text-indigo-300 { color: #a5b4fc !important; }
+html[data-theme="light"] .dark-surface .text-indigo-400 { color: #818cf8 !important; }
+html[data-theme="light"] .dark-surface .text-indigo-400:hover { color: #6366f1 !important; }
+html[data-theme="light"] .dark-surface .text-\[\#bccac0\] { color: #bccac0 !important; }
+
+html[data-theme="light"] [class*="bg-slate-8"] .text-white,
+html[data-theme="light"] [class*="bg-slate-9"] .text-white,
+html[data-theme="light"] [class*="bg-slate-7"] .text-white,
+html[data-theme="light"] [class*="bg-\[#1d1f29\]"] .text-white,
+html[data-theme="light"] [class*="bg-\[#151720\]"] .text-white,
+html[data-theme="light"] [class*="bg-\[#0e1018\]"] .text-white,
+html[data-theme="light"] [class*="bg-\[#0c0e17\]"] .text-white { color: #ffffff !important; }
+
+html[data-theme="light"] [class*="bg-slate-8"] .text-white\/70,
+html[data-theme="light"] [class*="bg-slate-9"] .text-white\/70,
+html[data-theme="light"] [class*="bg-slate-7"] .text-white\/70 { color: rgba(255,255,255,0.7) !important; }
+html[data-theme="light"] [class*="bg-slate-8"] .text-white\/60,
+html[data-theme="light"] [class*="bg-slate-9"] .text-white\/60,
+html[data-theme="light"] [class*="bg-slate-7"] .text-white\/60 { color: rgba(255,255,255,0.6) !important; }
+html[data-theme="light"] [class*="bg-slate-8"] .text-white\/50,
+html[data-theme="light"] [class*="bg-slate-9"] .text-white\/50,
+html[data-theme="light"] [class*="bg-slate-7"] .text-white\/50 { color: rgba(255,255,255,0.5) !important; }
+html[data-theme="light"] [class*="bg-slate-8"] .text-white\/40,
+html[data-theme="light"] [class*="bg-slate-9"] .text-white\/40,
+html[data-theme="light"] [class*="bg-slate-7"] .text-white\/40 { color: rgba(255,255,255,0.4) !important; }
+
+/* Restore slate shades inside hardcoded dark sections (e.g. table thead bg-[#0c0e17]) */
+html[data-theme="light"] [class*="bg-\[#0c0e17\]"] .text-slate-200,
+html[data-theme="light"] [class*="bg-\[#0c0e17\]"] .text-slate-300,
+html[data-theme="light"] [class*="bg-\[#0c0e17\]"] .text-slate-400,
+html[data-theme="light"] [class*="bg-\[#1d1f29\]"] .text-slate-200,
+html[data-theme="light"] [class*="bg-\[#1d1f29\]"] .text-slate-300,
+html[data-theme="light"] [class*="bg-\[#1d1f29\]"] .text-slate-400 { color: #9ca3af !important; }
+
+html[data-theme="light"] [class*="bg-slate-8"] .text-\[\#bccac0\],
+html[data-theme="light"] [class*="bg-slate-9"] .text-\[\#bccac0\],
+html[data-theme="light"] [class*="bg-slate-7"] .text-\[\#bccac0\] { color: #bccac0 !important; }
+
+/* 3. KPI cards: solid dark background + restore all text colors */
+html[data-theme="light"] .kpi-card { background: #1d1f29 !important; backdrop-filter: none !important; }
+html[data-theme="light"] .kpi-card .text-\[\#bccac0\]  { color: #bccac0 !important; }
+html[data-theme="light"] .kpi-card .text-\[\#e1e1ef\]  { color: #e1e1ef !important; }
+html[data-theme="light"] .kpi-card .text-white          { color: #ffffff !important; }
+
+/* Lot acquisition cards: keep dark background + restore text */
+html[data-theme="light"] [class*="bg-\[#191b24\]"]                    { background-color: #191b24 !important; }
+html[data-theme="light"] [class*="bg-\[#191b24\]"] .scrim-bottom      { background: linear-gradient(to top, rgba(12,14,23,0.95) 0%, rgba(12,14,23,0) 100%) !important; }
+html[data-theme="light"] [class*="bg-\[#191b24\]"] h3                  { color: #e1e1ef !important; }
+html[data-theme="light"] [class*="bg-\[#191b24\]"] .text-\[\#bccac0\] { color: #bccac0 !important; }
+html[data-theme="light"] [class*="bg-\[#191b24\]"] .text-\[\#e1e1ef\] { color: #e1e1ef !important; }
+html[data-theme="light"] [class*="bg-\[#191b24\]"] .text-white         { color: #ffffff !important; }
+
+/* Quick menu buttons: solid backgrounds + white icons and text */
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#00a878\]"] { background-color: #065f46 !important; border-color: #044e39 !important; }
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#c38800\]"] { background-color: #854d0e !important; border-color: #713f12 !important; }
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#93000a\]"] { background-color: #7f1d1d !important; border-color: #6b1d1d !important; }
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#5203d5\]"] { background-color: #4c1d95 !important; border-color: #3b0764 !important; }
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#0369a1\]"] { background-color: #075985 !important; border-color: #0c4a6e !important; }
+html[data-theme="light"] button.quick-menu-btn[class*="bg-\[#475569\]"] { background-color: #334155 !important; border-color: #1e293b !important; }
+
+html[data-theme="light"] button.quick-menu-btn span  { color: #ffffff !important; }
+html[data-theme="light"] button.quick-menu-btn > div { background-color: rgba(255,255,255,0.15) !important; }
+
+/* 4. Inputs/selects — always readable in light mode regardless of parent container */
+html[data-theme="light"] main input,
+html[data-theme="light"] main select,
+html[data-theme="light"] main textarea {
+  color: #1e293b !important;
+}
+html[data-theme="light"] input:not([class*="bg-slate"]):not([class*="bg-\[#"]),
+html[data-theme="light"] select:not([class*="bg-slate"]):not([class*="bg-\[#"]),
+html[data-theme="light"] textarea:not([class*="bg-slate"]):not([class*="bg-\[#"]) {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* ── Light-mode utility helpers ──────────────────────────────────────────── */
+html[data-theme="light"] .light-text-dark  { color: #1e293b !important; }
+html[data-theme="light"] .light-text-muted { color: #64748b !important; }
+
+/* ── Panel / table overrides ─────────────────────────────────────────────── */
+/* White background for dark table surfaces */
+html[data-theme="light"] main .bg-slate-800,
+html[data-theme="light"] main [class*="bg-slate-800"] { background-color: #ffffff !important; }
+html[data-theme="light"] main .bg-slate-900,
+html[data-theme="light"] main [class*="bg-slate-900"] { background-color: #f8fafc !important; }
+html[data-theme="light"] main .bg-slate-700,
+html[data-theme="light"] main [class*="bg-slate-700"] { background-color: #f1f5f9 !important; }
+
+/* Table header stays dark like top menu */
+html[data-theme="light"] main table thead { background-color: #0c0e17 !important; }
+html[data-theme="light"] main table thead th,
+html[data-theme="light"] main table thead th .text-white,
+html[data-theme="light"] main table thead th .text-slate-200 { color: #e1e1ef !important; }
+
+/* Keep white text on solid-color buttons (general) */
+html[data-theme="light"] button[class*="bg-green-"],
+html[data-theme="light"] button[class*="bg-red-"],
+html[data-theme="light"] button[class*="bg-emerald-"],
+html[data-theme="light"] button[class*="bg-amber-"],
+html[data-theme="light"] button[class*="bg-yellow-"],
+html[data-theme="light"] button[class*="bg-blue-"] { color: #ffffff !important; }
+
+/* Higher-specificity override: action buttons inside dark table containers */
+html[data-theme="light"] [class*="bg-slate-8"] button.text-white[class*="bg-emerald-"],
+html[data-theme="light"] [class*="bg-slate-8"] button.text-white[class*="bg-amber-"],
+html[data-theme="light"] [class*="bg-slate-8"] button.text-white[class*="bg-red-"] { color: #ffffff !important; }
+
+/* Table dividers & borders */
+html[data-theme="light"] main .divide-slate-700 > * + *,
+html[data-theme="light"] main [class*="divide-slate"] > * + * { border-color: #e2e8f0 !important; }
+html[data-theme="light"] main .border-slate-700,
+html[data-theme="light"] main [class*="border-slate-7"],
+html[data-theme="light"] main [class*="border-slate-6"] { border-color: #e2e8f0 !important; }
+
+/* Table & panel text on white bg */
+html[data-theme="light"] main .bg-slate-800 .text-white,
+html[data-theme="light"] main [class*="bg-slate-800"] .text-white,
+html[data-theme="light"] main .bg-slate-900 .text-white,
+html[data-theme="light"] main [class*="bg-slate-900"] .text-white  { color: #1e293b !important; }
+
+html[data-theme="light"] main .bg-slate-800 .text-slate-200,
+html[data-theme="light"] main .bg-slate-800 .text-slate-300,
+html[data-theme="light"] main .bg-slate-800 .text-slate-400  { color: #1a202c !important; }
+
+/* Tab nav border */
+html[data-theme="light"] main .border-slate-700 { border-color: #e2e8f0 !important; }
+
+/* Row hover */
+html[data-theme="light"] main tbody tr:hover:not(.dark-table-row) { background-color: #f0f9ff !important; }
+html[data-theme="light"] main tbody tr.dark-table-row:hover { background-color: rgba(89,221,169,0.05) !important; }
+
+/* Finance tables stay dark in light mode */
+html[data-theme="light"] main .finance-table tr            { background-color: #0a1628 !important; }
+html[data-theme="light"] main .finance-table thead tr      { background-color: #111c2e !important; }
+html[data-theme="light"] main .finance-table tbody tr.dark-table-row:hover,
+html[data-theme="light"] main .finance-table tr:hover      { background-color: #111c2e !important; }
+html[data-theme="light"] main .finance-table thead tr:hover{ background-color: #111c2e !important; }
+
+/* Inputs inside tables/panels */
+html[data-theme="light"] main table input,
+html[data-theme="light"] main table select { background-color: #f8fafc !important; color: #1e293b !important; border-color: #cbd5e1 !important; }
+
+/* 5. Header & sidebar stay dark — force original light colors back */
+html[data-theme="light"] header .text-white          { color: #ffffff !important; }
+html[data-theme="light"] header .text-\[\#e1e1ef\]   { color: #e1e1ef !important; }
+html[data-theme="light"] header .text-\[\#bccac0\]   { color: #bccac0 !important; }
+html[data-theme="light"] header .text-slate-400      { color: #94a3b8 !important; }
+html[data-theme="light"] header .text-slate-300      { color: #cbd5e1 !important; }
+html[data-theme="light"] header .text-slate-200      { color: #e2e8f0 !important; }
+
+html[data-theme="light"] aside .text-white           { color: #ffffff !important; }
+html[data-theme="light"] aside .text-\[\#e1e1ef\]    { color: #e1e1ef !important; }
+html[data-theme="light"] aside .text-\[\#bccac0\]    { color: #bccac0 !important; }
+html[data-theme="light"] aside .text-slate-400       { color: #94a3b8 !important; }
+html[data-theme="light"] aside .text-slate-300       { color: #cbd5e1 !important; }
+html[data-theme="light"] aside .text-slate-200       { color: #e2e8f0 !important; }
+html[data-theme="light"] aside .material-symbols-outlined          { color: #bccac0 !important; }
+html[data-theme="light"] aside .bg-\[\#59dda9\] .material-symbols-outlined { color: #003826 !important; }
+/* Ensure cover text remains white in light mode */
+.cover-text-white {
+  color: #ffffff !important;
+}
+
+/* Solid opaque buttons for both light and dark modes */
+.btn-dark-solid {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.btn-dark-solid:hover {
+  background-color: #0f172a !important;
+}
+.btn-dark-solid svg {
+  color: #ffffff !important;
+}
+
+.btn-indigo-solid {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.btn-indigo-solid:hover {
+  background-color: #4338ca !important;
+}
+.btn-indigo-solid svg {
+  color: #ffffff !important;
+}
+
+.btn-blue-solid {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.btn-blue-solid:hover {
+  background-color: #1e40af !important;
+}
+.btn-blue-solid svg {
+  color: #ffffff !important;
+}
+
+.btn-red-solid {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.btn-red-solid:hover {
+  background-color: #991b1b !important;
+}
+.btn-red-solid svg {
+  color: #ffffff !important;
+}
+
+html {
+  font-size: 16px;
+}
+
+* {
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: #e1e1ef;
+}
+
+/* Glassmorphism */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Gradient scrim for image cards */
+.scrim-bottom {
+  background: linear-gradient(to top, rgba(12, 14, 23, 0.95) 0%, rgba(12, 14, 23, 0) 100%);
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(89, 221, 169, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(89, 221, 169, 0.4); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Modern inputs */
+input, select, textarea {
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Hide scrollbar utility */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Force white text regardless of light/dark theme overrides */
+.text-white-force {
+  color: #ffffff !important;
+}
+.text-white-force-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+.text-white-force-hover:hover {
+  color: #ffffff !important;
+}

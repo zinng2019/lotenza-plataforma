@@ -1,0 +1,61 @@
+Created At: 2026-05-26T03:19:13Z
+Completed At: 2026-05-26T03:19:13Z
+File Path: `file:///Users/teka/Downloads/analise/components/PainelDashboard.tsx`
+Total Lines: 279
+Total Bytes: 22014
+Showing lines 1 to 150
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useMemo } from 'react';
+2: import { Lote, MunicipioDir, View } from '../types';
+3: import {
+4:     calculateEngineeringScore, calculateArchitectureScore,
+5:     calculateMarketScore, calculateLegalScore
+6: } from '../utils/scoring';
+7: 
+8: interface PainelDashboardProps {
+9:     lotes: Lote[];
+10:     municipios?: MunicipioDir[];
+11:     setView: (view: View) => void;
+12:     onViewDetails: (loteId: string) => void;
+13: }
+14: 
+15: 
+16: function computeDocScore(lote: Lote): number {
+17:     const j = lote.docJuridicos || [], u = lote.docUrbanos || [], l = lote.docLicencas || [], t = lote.docTopografia || [];
+18:     let s = 0;
+19:     if (j.length >= 1) s += 10; if (lote.numeroMatricula) s += 5; if (lote.tipoDocumento) s += 4;
+20:     if (u.length >= 1) s += 15; if (lote.tipoConstrucaoPermitida) s += 5;
+21:     if (l.length >= 1) s += 15; if (lote.alvaraConstrucao) s += 4;
+22:     if (t.length >= 1) s += 5; if (lote.levantamentoTopografico) s += 3;
+23:     return Math.min(100, s);
+24: }
+25: 
+26: function masterScore(lote: Lote): number {
+27:     return Math.round((computeDocScore(lote) + calculateLegalScore(lote) + calculateEngineeringScore(lote) + calculateArchitectureScore(lote) + calculateMarketScore(lote)) / 5);
+28: }
+29: 
+30: const fmtBRL = (v: number) => v >= 1_000_000 ? `R$ ${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `R$ ${(v / 1_000).toFixed(0)}K` : `R$ ${v.toLocaleString('pt-BR')}`;
+31: const fmtShort = (v: number) => v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${(v / 1_000).toFixed(0)}K` : `${v.toLocaleString('pt-BR')}`
+<truncated 9370 bytes>
+ssName="text-[#59dda9] hover:underline text-xs flex items-center gap-1 font-semibold">
+131:                         ver todos <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+132:                     </button>
+133:                 </div>
+134: 
+135:                 {d.scoredAq.length === 0 ? (
+136:                     <div className="rounded-xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center min-h-[220px] gap-2">
+137:                         <p className="text-3xl">🏗️</p>
+138:                         <p className="text-sm font-semibold text-[#bccac0]">Nenhum lote em aquisição</p>
+139:                         <button onClick={() => setView({ type: 'list-lotes' })}
+140:                             className="text-xs text-[#59dda9] hover:text-[#78fac3] font-bold">+ Adicionar lote</button>
+141:                     </div>
+142:                 ) : (
+143:                     <div className="flex gap-5 overflow-x-auto hide-scrollbar pb-2" style={{ scrollSnapType: 'x mandatory' }}>
+144:                         {d.scoredAq.map(lote => {
+145:                             const foto = typeof lote.fotoLote === 'string' ? lote.fotoLote
+146:                                 : Array.isArray(lote.fotos) && typeof lote.fotos[0] === 'string' ? lote.fotos[0]
+147:                                 : null;
+148:                             const logo = typeof lote.logoIncorporadora === 'string' ? lote.logoIncorporadora : null;
+149:                             const gradients = ['from-emerald-800 to-teal-900', 'from-blue-800 to-indigo-900', 'from-violet-800 to-purple-900', 'from-amber-800 to-orange-900', 'from-rose-800 to-pink-900', 'from-cyan-800 to-sky-900'];
+150:                             const grad = gradients[Math.abs(lote.id.charCodeAt(0) + lote.id.charCodeAt(1)) % gradients.length];
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
